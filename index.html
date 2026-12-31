@@ -4,303 +4,370 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>mintbullu. — a little corner for you</title>
+<meta name="theme-color" content="#f5f0e6">
+<title>mintbullu. — a little world for you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
 :root {
-  --mint: #a9c9b7;
-  --deep: #547a68;
-  --brown: #594333;
-  --cream: #f5f0e6;
-  --paper: #fffdf7;
+  --mint:#a9c9b7;
+  --green:#648b76;
+  --dark:#456b57;
+  --brown:#594333;
+  --cream:#f5f0e6;
+  --paper:#fffdf7;
+  --soft:#e4eadd;
+  --muted:#918778;
 }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--brown);
-  font-family: 'DM Sans', sans-serif;
+  margin:0;
+  background:var(--cream);
+  color:var(--brown);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.8;
 }
-
+a {color:inherit;text-decoration:none}
+button {font:inherit;cursor:pointer}
 nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 8%;
-  border-bottom: 1px solid #ded5c7;
-  position: sticky;
-  top: 0;
-  background: #f5f0e6ee;
-  backdrop-filter: blur(12px);
-  z-index: 5;
+  position:sticky;top:0;z-index:10;
+  background:rgba(245,240,230,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #ded9cd;
+  padding:17px 7%;
+  display:flex;align-items:center;
+  justify-content:space-between;
 }
-
 .logo {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-style: italic;
-  color: var(--deep);
+  font:italic 600 30px 'Playfair Display',serif;
+  color:var(--green);
 }
-
-nav a {
-  color: var(--brown);
-  text-decoration: none;
-  font-size: 12px;
-  margin-left: 17px;
-}
-
+.navlinks {display:flex;gap:22px;font-size:12px}
+.navlinks a:hover {color:var(--green)}
 .hero {
-  min-height: 78vh;
-  padding: 100px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  min-height:88vh;
+  padding:90px 22px;
+  display:flex;align-items:center;
+  justify-content:center;text-align:center;
 }
-
+.hero-inner {max-width:650px;animation:appear 1.1s ease both}
 .eyebrow {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--deep);
+  color:var(--green);font-size:11px;
+  letter-spacing:4px;text-transform:uppercase;
 }
-
-h1 {
-  font: italic 65px 'Playfair Display', serif;
-  margin: 25px 0 10px;
+h1,h2,h3 {font-family:'Playfair Display',serif}
+.hero h1 {
+  font-size:clamp(48px,10vw,78px);
+  font-style:italic;
+  line-height:1.15;margin:22px 0;
 }
-
 .hero p {
-  max-width: 360px;
-  line-height: 1.9;
-  font-size: 13px;
-  color: #806d5d;
+  max-width:560px;margin:0 auto 35px;
+  color:#817668;font-size:15px;
 }
-
-.button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 13px 25px;
-  background: var(--deep);
-  color: white;
-  border-radius: 30px;
-  border: none;
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-  text-decoration: none;
+.pill {
+  display:inline-block;border:0;
+  border-radius:40px;padding:13px 27px;
+  background:var(--green);color:white;
+  transition:.25s;
 }
-
-section {
-  padding: 75px 9%;
-  max-width: 850px;
-  margin: auto;
+.pill:hover {background:var(--dark);transform:translateY(-3px)}
+section {padding:85px 8%;scroll-margin-top:70px}
+.section-head {text-align:center;margin-bottom:42px}
+.section-head h2 {
+  font-size:clamp(32px,6vw,45px);
+  font-style:italic;margin:5px 0;
 }
-
-.section-label {
-  font-size: 10px;
-  letter-spacing: 3px;
-  color: var(--deep);
+.section-head p {font-size:13px;color:var(--muted)}
+.about {
+  background:#e9eee5;
+  text-align:center;
 }
-
-h2 {
-  font: 35px 'Playfair Display', serif;
-  margin: 12px 0 25px;
+.about-card {
+  max-width:680px;margin:auto;
+  padding:35px 25px;
+  background:rgba(255,255,255,.55);
+  border:1px solid #d8e0d3;
+  border-radius:4px;
 }
-
-.paper {
-  background: var(--paper);
-  padding: 30px;
-  border: 1px solid #e7ddce;
-  box-shadow: 0 8px 25px #5943330a;
-  line-height: 1.9;
-  font-size: 13px;
+.about-card h3 {font-size:27px;font-style:italic}
+.about-card p {font-size:14px;color:#776d61}
+.gallery {
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:18px;max-width:720px;margin:auto;
 }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
+.memory {
+  min-height:185px;padding:22px;
+  background:var(--paper);
+  border:1px solid #e5dfd1;
+  box-shadow:0 5px 16px #5943330b;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  transform:rotate(var(--tilt,0deg));
 }
-
-.note {
-  background: #e4ede2;
-  padding: 25px;
-  min-height: 145px;
-  border-radius: 3px;
+.memory:nth-child(even) {--tilt:1.5deg}
+.memory:nth-child(odd) {--tilt:-1deg}
+.memory .symbol {font-size:27px;color:var(--green)}
+.memory h3 {font-size:21px;margin:5px 0}
+.memory p {font-size:12px;color:var(--muted);margin:0}
+.letters {background:#e9eee5}
+.letter-list {
+  max-width:600px;margin:auto;
+  display:grid;gap:14px;
 }
-
-.note:nth-child(2) { background: #eaddcf; }
-.note:nth-child(3) { background: #e8e4d7; }
-.note:nth-child(4) { background: #dce9e1; }
-
-.note h3 {
-  font: italic 19px 'Playfair Display', serif;
+.letter {
+  background:var(--paper);
+  border:1px solid #e1ddcf;
+  padding:20px 22px;
+  border-radius:3px;
 }
-
-.note p { font-size: 12px; line-height: 1.7; }
-
-.song {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 17px 0;
-  border-bottom: 1px solid #ded5c7;
-  font-size: 13px;
+.letter button {
+  border:0;background:none;color:var(--brown);
+  display:flex;width:100%;justify-content:space-between;
+  align-items:center;text-align:left;
 }
-
-.song small { color: #927e6d; }
-
+.letter strong {font:italic 20px 'Playfair Display',serif}
+.letter-content {
+  display:none;padding:16px 0 0;
+  border-top:1px solid #e7e0d3;
+  margin-top:15px;color:#796e61;font-size:14px;
+}
+.letter.open .letter-content {display:block}
+.letter-content p {margin:0}
+.music-box {
+  max-width:520px;margin:auto;
+  background:#fffdf7;padding:30px;
+  text-align:center;border:1px solid #e3dccf;
+}
+.disc {
+  width:105px;height:105px;
+  border-radius:50%;margin:0 auto 20px;
+  background:linear-gradient(135deg,#a9c9b7,#e4eadd,#648b76);
+  display:grid;place-items:center;
+  font-size:32px;
+}
+.music-box h3 {font-size:24px;font-style:italic;margin:5px}
+.music-box p {font-size:12px;color:var(--muted)}
+.music-link {font-size:12px;color:var(--green);text-decoration:underline}
 .secret {
-  text-align: center;
-  background: #e5ece2;
-  border-radius: 5px;
-  padding: 35px 20px;
+  background:#e9eee5;text-align:center;
 }
-
-#hidden {
-  display: none;
-  margin-top: 25px;
-  font: italic 20px 'Playfair Display', serif;
-  line-height: 1.8;
+.secret-card {
+  max-width:480px;margin:auto;
+  background:var(--paper);padding:35px 25px;
 }
-
+.secret-card h3 {font-size:26px;font-style:italic}
+.secret-card p {font-size:13px;color:#82786b}
+#secretMessage {display:none;margin-top:20px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px}
 footer {
-  text-align: center;
-  padding: 35px 15px;
-  font-size: 10px;
-  color: #927e6d;
-  letter-spacing: 1px;
+  text-align:center;padding:45px 15px;
+  font-size:11px;color:var(--muted);
 }
-
-@media(max-width:550px) {
-  h1 { font-size: 48px; }
-  nav { padding: 18px 5%; }
-  nav a { margin-left: 9px; font-size: 10px; }
-  section { padding: 60px 7%; }
+footer .logo {font-size:25px}
+.fade {opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}
+.fade.show {opacity:1;transform:none}
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:none}
+}
+@media(max-width:500px) {
+  nav {padding:13px 5%}
+  .logo {font-size:25px}
+  .navlinks {gap:12px;font-size:10px}
+  section {padding:65px 7%}
+  .gallery {gap:11px}
+  .memory {min-height:165px;padding:15px}
+  .memory h3 {font-size:17px}
+  .memory p {font-size:10px}
 }
 </style>
 </head>
 
 <body>
-
 <nav>
-  <div class="logo">mintbullu.</div>
-  <div>
-    <a href="#about">about</a>
-    <a href="#letters">letters</a>
-    <a href="#songs">songs</a>
+  <a class="logo" href="#home">mintbullu.</a>
+  <div class="navlinks">
+    <a href="#about">tentang</a>
+    <a href="#letters">surat</a>
+    <a href="#music">lagu</a>
   </div>
 </nav>
 
-<header class="hero">
-  <span class="eyebrow">A LITTLE SOMETHING FOR YOU</span>
-  <h1>hello, mbull.</h1>
-  <p>
-    I made a little corner of the internet.
-    Nothing too fancy, just a small place
-    filled with thoughts about you.
-  </p>
-  <a href="#about" class="button">take a little look ↗</a>
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">a little something, just for you</div>
+    <h1>Dear, mbull.</h1>
+    <p>
+      I made this tiny corner of the internet
+      just for you. A place for little memories,
+      unsent words, favorite songs, and everything
+      in between.
+    </p>
+    <a class="pill" href="#about">explore our little world ↗</a>
+  </div>
 </header>
 
-<section id="about">
-  <span class="section-label">01 — A LITTLE INTRODUCTION</span>
-  <h2>It's all about you.</h2>
-  <div class="paper">
+<section class="about" id="about">
+  <div class="section-head fade">
+    <div class="eyebrow">01 — a little introduction</div>
+    <h2>Why this little place?</h2>
+    <p>Some things deserve their own little space.</p>
+  </div>
+  <div class="about-card fade">
+    <div style="font-size:28px">☘</div>
+    <h3>For you, mbull.</h3>
     <p>
-      Hi, Mintbullu. Or should I call you Mbull?
-      Anyway, welcome here.
+      Maybe this is just a simple website,
+      but every little corner has a reason to exist.
+      I wanted to make something that feels a little
+      more personal, something you can visit whenever
+      you feel like it.
     </p>
-    <p>
-      This little website is dedicated to someone
-      who somehow became a lovely part of my days.
-      There are things I wanted to put into words,
-      little details worth remembering, and songs
-      that made me think of you.
-    </p>
-    <p>So, feel free to explore. This place is for you.</p>
+    <p>Nothing too fancy. Just a little something, made with care. ♡</p>
   </div>
 </section>
 
-<section id="letters">
-  <span class="section-label">02 — LITTLE NOTES</span>
-  <h2>Things I never said.</h2>
-  <div class="grid">
-    <div class="note">
-      <h3>01. A thought</h3>
-      <p>Some people make an ordinary day feel a little less ordinary.</p>
-    </div>
-    <div class="note">
-      <h3>02. A reminder</h3>
-      <p>Don't forget that you deserve good things, always.</p>
-    </div>
-    <div class="note">
-      <h3>03. A little wish</h3>
-      <p>I hope life treats you gently, even on difficult days.</p>
-    </div>
-    <div class="note">
-      <h3>04. Just because</h3>
-      <p>It's nice having someone like you around.</p>
-    </div>
+<section id="memories">
+  <div class="section-head fade">
+    <div class="eyebrow">02 — little things</div>
+    <h2>Our little scrapbook.</h2>
+    <p>Small things can hold the sweetest stories.</p>
+  </div>
+  <div class="gallery">
+    <article class="memory fade">
+      <div class="symbol">✿</div>
+      <div><h3>Little moments</h3><p>the moments worth keeping.</p></div>
+    </article>
+    <article class="memory fade">
+      <div class="symbol">♡</div>
+      <div><h3>Random talks</h3><p>conversations I enjoy.</p></div>
+    </article>
+    <article class="memory fade">
+      <div class="symbol">☁</div>
+      <div><h3>Soft memories</h3><p>the little things that matter.</p></div>
+    </article>
+    <article class="memory fade">
+      <div class="symbol">✧</div>
+      <div><h3>To be continued</h3><p>there is more to come.</p></div>
+    </article>
   </div>
 </section>
 
-<section id="songs">
-  <span class="section-label">03 — THE SOUNDTRACK</span>
-  <h2>Songs that remind me of you.</h2>
-  <div class="paper">
-    <div class="song">
-      <span>♡ Your first song</span>
-      <small>Artist — TBD</small>
-    </div>
-    <div class="song">
-      <span>♡ A song for today</span>
-      <small>Artist — TBD</small>
-    </div>
-    <div class="song">
-      <span>♡ One more for you</span>
-      <small>Artist — TBD</small>
-    </div>
-    <p style="font-size:11px;color:#927e6d">
-      More songs, more little memories.
-    </p>
+<section class="letters" id="letters">
+  <div class="section-head fade">
+    <div class="eyebrow">03 — words from me</div>
+    <h2>Letters for mbull.</h2>
+    <p>Some words are nicer when you open them slowly.</p>
+  </div>
+  <div class="letter-list">
+    <article class="letter fade">
+      <button onclick="toggleLetter(this)">
+        <strong>01. a little hello</strong><span>＋</span>
+      </button>
+      <div class="letter-content">
+        <p>
+          Hi, mbull. I hope today has been kind to you.
+          Just leaving a little reminder that you deserve
+          good things, even on the most ordinary days.
+          Take your time, okay? ♡
+        </p>
+      </div>
+    </article>
+    <article class="letter fade">
+      <button onclick="toggleLetter(this)">
+        <strong>02. a random reminder</strong><span>＋</span>
+      </button>
+      <div class="letter-content">
+        <p>
+          Not every day has to be extraordinary.
+          Sometimes a quiet day, a good song,
+          and a nice conversation are already enough.
+          I hope you find a little happiness today.
+        </p>
+      </div>
+    </article>
+    <article class="letter fade">
+      <button onclick="toggleLetter(this)">
+        <strong>03. one more thing</strong><span>＋</span>
+      </button>
+      <div class="letter-content">
+        <p>
+          This website is a small collection of things
+          I wanted to put somewhere special.
+          So whenever you come across it,
+          I hope it makes you feel appreciated.
+        </p>
+      </div>
+    </article>
   </div>
 </section>
 
-<section>
-  <span class="section-label">04 — SOMETHING EXTRA</span>
-  <h2>One last little thing.</h2>
-  <div class="secret">
-    <p>There's something waiting for you here.</p>
-    <button class="button" onclick="reveal()">open this ♡</button>
-    <div id="hidden">
-      If you ever wonder whether someone
-      thinks you're special, well...
-      you might already know the answer.
-      <br><br>
-      — someone who made this for you.
+<section id="music">
+  <div class="section-head fade">
+    <div class="eyebrow">04 — a soundtrack</div>
+    <h2>A song for the moment.</h2>
+    <p>Because sometimes music says it better.</p>
+  </div>
+  <div class="music-box fade">
+    <div class="disc">♫</div>
+    <div class="eyebrow">currently in our little corner</div>
+    <h3>Our little soundtrack</h3>
+    <p>A collection of songs worth sharing.</p>
+    <a class="music-link" href="https://music.youtube.com/" target="_blank" rel="noopener">
+      find our songs ↗
+    </a>
+  </div>
+</section>
+
+<section class="secret" id="secret">
+  <div class="section-head fade">
+    <div class="eyebrow">05 — just between the lines</div>
+    <h2>A tiny secret.</h2>
+    <p>There is something waiting for you here.</p>
+  </div>
+  <div class="secret-card fade">
+    <div style="font-size:35px">✉</div>
+    <h3>psst, mbull...</h3>
+    <p>There's one more thing I wanted to say.</p>
+    <button class="pill" onclick="revealSecret()">open my little note ♡</button>
+    <div id="secretMessage">
+      You make ordinary moments feel a little more special.
+      That's all. Just wanted you to know. ♡
     </div>
   </div>
 </section>
 
 <footer>
-  MADE WITH A LITTLE BIT OF MINT & A LOT OF THOUGHTS.
-  <br><br>
-  © 2026 — MINTBULLU.
+  <div class="logo">mintbullu.</div>
+  <p>made with a little affection, for someone special.</p>
+  <p>© 2027 — a tiny corner of the internet.</p>
 </footer>
 
 <script>
-function reveal() {
-  const message = document.getElementById('hidden');
-  message.style.display =
-    message.style.display === 'block' ? 'none' : 'block';
+function toggleLetter(button) {
+  const letter = button.closest('.letter');
+  letter.classList.toggle('open');
+  button.querySelector('span').textContent =
+    letter.classList.contains('open') ? '−' : '＋';
 }
-</script>
 
+function revealSecret() {
+  const message = document.getElementById('secretMessage');
+  message.style.display = 'block';
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
