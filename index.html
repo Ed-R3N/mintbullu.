@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mintbullu. — a little corner for you</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --mint: #a9c9b7;
+  --deep: #547a68;
+  --brown: #594333;
+  --cream: #f5f0e6;
+  --paper: #fffdf7;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  border-bottom: 1px solid #ded5c7;
+  position: sticky;
+  top: 0;
+  background: #f5f0e6ee;
+  backdrop-filter: blur(12px);
+  z-index: 5;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-style: italic;
+  color: var(--deep);
+}
+
+nav a {
+  color: var(--brown);
+  text-decoration: none;
+  font-size: 12px;
+  margin-left: 17px;
+}
+
+.hero {
+  min-height: 78vh;
+  padding: 100px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--deep);
+}
+
+h1 {
+  font: italic 65px 'Playfair Display', serif;
+  margin: 25px 0 10px;
+}
+
+.hero p {
+  max-width: 360px;
+  line-height: 1.9;
+  font-size: 13px;
+  color: #806d5d;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 25px;
+  background: var(--deep);
+  color: white;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+section {
+  padding: 75px 9%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--deep);
+}
+
+h2 {
+  font: 35px 'Playfair Display', serif;
+  margin: 12px 0 25px;
+}
+
+.paper {
+  background: var(--paper);
+  padding: 30px;
+  border: 1px solid #e7ddce;
+  box-shadow: 0 8px 25px #5943330a;
+  line-height: 1.9;
+  font-size: 13px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+
+.note {
+  background: #e4ede2;
+  padding: 25px;
+  min-height: 145px;
+  border-radius: 3px;
+}
+
+.note:nth-child(2) { background: #eaddcf; }
+.note:nth-child(3) { background: #e8e4d7; }
+.note:nth-child(4) { background: #dce9e1; }
+
+.note h3 {
+  font: italic 19px 'Playfair Display', serif;
+}
+
+.note p { font-size: 12px; line-height: 1.7; }
+
+.song {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid #ded5c7;
+  font-size: 13px;
+}
+
+.song small { color: #927e6d; }
+
+.secret {
+  text-align: center;
+  background: #e5ece2;
+  border-radius: 5px;
+  padding: 35px 20px;
+}
+
+#hidden {
+  display: none;
+  margin-top: 25px;
+  font: italic 20px 'Playfair Display', serif;
+  line-height: 1.8;
+}
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  font-size: 10px;
+  color: #927e6d;
+  letter-spacing: 1px;
+}
+
+@media(max-width:550px) {
+  h1 { font-size: 48px; }
+  nav { padding: 18px 5%; }
+  nav a { margin-left: 9px; font-size: 10px; }
+  section { padding: 60px 7%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">mintbullu.</div>
+  <div>
+    <a href="#about">about</a>
+    <a href="#letters">letters</a>
+    <a href="#songs">songs</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="eyebrow">A LITTLE SOMETHING FOR YOU</span>
+  <h1>hello, mbull.</h1>
+  <p>
+    I made a little corner of the internet.
+    Nothing too fancy, just a small place
+    filled with thoughts about you.
+  </p>
+  <a href="#about" class="button">take a little look ↗</a>
+</header>
+
+<section id="about">
+  <span class="section-label">01 — A LITTLE INTRODUCTION</span>
+  <h2>It's all about you.</h2>
+  <div class="paper">
+    <p>
+      Hi, Mintbullu. Or should I call you Mbull?
+      Anyway, welcome here.
+    </p>
+    <p>
+      This little website is dedicated to someone
+      who somehow became a lovely part of my days.
+      There are things I wanted to put into words,
+      little details worth remembering, and songs
+      that made me think of you.
+    </p>
+    <p>So, feel free to explore. This place is for you.</p>
+  </div>
+</section>
+
+<section id="letters">
+  <span class="section-label">02 — LITTLE NOTES</span>
+  <h2>Things I never said.</h2>
+  <div class="grid">
+    <div class="note">
+      <h3>01. A thought</h3>
+      <p>Some people make an ordinary day feel a little less ordinary.</p>
+    </div>
+    <div class="note">
+      <h3>02. A reminder</h3>
+      <p>Don't forget that you deserve good things, always.</p>
+    </div>
+    <div class="note">
+      <h3>03. A little wish</h3>
+      <p>I hope life treats you gently, even on difficult days.</p>
+    </div>
+    <div class="note">
+      <h3>04. Just because</h3>
+      <p>It's nice having someone like you around.</p>
+    </div>
+  </div>
+</section>
+
+<section id="songs">
+  <span class="section-label">03 — THE SOUNDTRACK</span>
+  <h2>Songs that remind me of you.</h2>
+  <div class="paper">
+    <div class="song">
+      <span>♡ Your first song</span>
+      <small>Artist — TBD</small>
+    </div>
+    <div class="song">
+      <span>♡ A song for today</span>
+      <small>Artist — TBD</small>
+    </div>
+    <div class="song">
+      <span>♡ One more for you</span>
+      <small>Artist — TBD</small>
+    </div>
+    <p style="font-size:11px;color:#927e6d">
+      More songs, more little memories.
+    </p>
+  </div>
+</section>
+
+<section>
+  <span class="section-label">04 — SOMETHING EXTRA</span>
+  <h2>One last little thing.</h2>
+  <div class="secret">
+    <p>There's something waiting for you here.</p>
+    <button class="button" onclick="reveal()">open this ♡</button>
+    <div id="hidden">
+      If you ever wonder whether someone
+      thinks you're special, well...
+      you might already know the answer.
+      <br><br>
+      — someone who made this for you.
+    </div>
+  </div>
+</section>
+
+<footer>
+  MADE WITH A LITTLE BIT OF MINT & A LOT OF THOUGHTS.
+  <br><br>
+  © 2026 — MINTBULLU.
+</footer>
+
+<script>
+function reveal() {
+  const message = document.getElementById('hidden');
+  message.style.display =
+    message.style.display === 'block' ? 'none' : 'block';
+}
+</script>
+
+</body>
+</html>
